@@ -1,0 +1,6 @@
+{
+  "name": "Golazo Arteaga",
+  "description": "Polla mundialista moderna y pool de predicciones de fútbol con diseño naranja y negro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

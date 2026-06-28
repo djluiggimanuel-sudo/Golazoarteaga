@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Un participante del torneo de pronósticos",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nombre": { "type": "string" },
+        "email": { "type": "string" },
+        "foto": { "type": "string" },
+        "pin": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "pago": { "type": "boolean" },
+        "totalPuntos": { "type": "number" },
+        "totalPredicciones": { "type": "number" },
+        "marcadoresExactos": { "type": "number" }
+      },
+      "required": ["id", "nombre", "email", "foto", "pin", "role", "pago", "totalPuntos", "totalPredicciones", "marcadoresExactos"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Un partido de fútbol del torneo",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fechaHora": { "type": "string" },
+        "equipoLocal": { "type": "string" },
+        "equipoVisitante": { "type": "string" },
+        "imagenVs": { "type": "string" },
+        "golesLocal": { "type": "number" },
+        "golesVisitante": { "type": "number" },
+        "estado": { "type": "string", "enum": ["Próximo", "En curso", "Finalizado"] },
+        "cierreAutomatico": { "type": "boolean" }
+      },
+      "required": ["id", "fechaHora", "equipoLocal", "equipoVisitante", "imagenVs", "estado", "cierreAutomatico"]
+    },
+    "Prediction": {
+      "title": "Prediction",
+      "description": "Pronóstico realizado por un usuario para un partido",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "usuarioId": { "type": "string" },
+        "partidoId": { "type": "string" },
+        "golesLocalPredichos": { "type": "number" },
+        "golesVisitantePredichos": { "type": "number" },
+        "fechaRegistro": { "type": "string" },
+        "puntosObtenidos": { "type": "number" },
+        "resultado": { "type": "string" }
+      },
+      "required": ["id", "usuarioId", "partidoId", "golesLocalPredichos", "golesVisitantePredichos", "fechaRegistro"]
+    },
+    "TournamentConfig": {
+      "title": "TournamentConfig",
+      "description": "Configuración del torneo de pronósticos",
+      "type": "object",
+      "properties": {
+        "nombreTorneo": { "type": "string" },
+        "valorInscripcion": { "type": "number" },
+        "bolsaTotal": { "type": "number" },
+        "primerPuesto": { "type": "number" },
+        "segundoPuesto": { "type": "number" },
+        "tercerPuesto": { "type": "number" }
+      },
+      "required": ["nombreTorneo", "valorInscripcion", "bolsaTotal", "primerPuesto", "segundoPuesto", "tercerPuesto"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Anuncio o noticia publicada por el administrador",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "titulo": { "type": "string" },
+        "contenido": { "type": "string" },
+        "fecha": { "type": "string" }
+      },
+      "required": ["id", "titulo", "contenido", "fecha"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Información pública y de autenticación de cada participante"
+    },
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "Información oficial de los partidos programados"
+    },
+    "/predictions/{predictionId}": {
+      "schema": "Prediction",
+      "description": "Predicciones de marcadores ingresadas por los usuarios"
+    },
+    "/config/{configId}": {
+      "schema": "TournamentConfig",
+      "description": "Configuración global de premios e información del torneo"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Anuncios y novedades oficiales"
+    }
+  }
+}
