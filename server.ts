@@ -4,7 +4,7 @@ import fs from "fs";
 import { createServer as createViteServer } from "vite";
 
 const app = express();
-const PORT = 3000;
+const PORT = parseInt(process.env.PORT || "3000", 10);
 const DB_FILE = path.join(process.cwd(), "db.json");
 
 // Middleware to parse JSON with large limits (for base64 avatar uploads)
